@@ -37,4 +37,19 @@ $('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.
 function panel(html){$('panel').innerHTML=html;$('panel').style.display='block'}
 $('studyBtn').onclick=()=>{panel('<b>पढ़ाई मोड</b><p><select id="modeSelect"><option value="study">समझाकर पढ़ाओ</option><option value="quiz">Quiz</option><option value="notes">नोट्स बनाओ</option><option value="chat">सामान्य बातचीत</option></select></p><button id="modeApply" class="small">लागू करें</button>');$('modeSelect').value=mode;$('modeApply').onclick=()=>{mode=$('modeSelect').value;$('status').textContent='पढ़ाई मोड: '+mode}};
 $('memoryBtn').onclick=()=>{const notes=safeLoad('mera_ai_notes',[]);panel('<b>मेरे नोट्स</b><p><textarea id="noteText" placeholder="यहाँ अपनी नोट लिखें..."></textarea></p><button id="noteSave" class="small">सेव करें</button><div id="noteList" style="white-space:pre-wrap;margin-top:10px"></div>');$('noteList').textContent=notes.map((x,i)=>(i+1)+'. '+x).join('\n');$('noteSave').onclick=()=>{const value=$('noteText').value.trim();if(!value)return;notes.push(value);localStorage.setItem('mera_ai_notes',JSON.stringify(notes.slice(-20)));$('noteText').value='';$('noteList').textContent=notes.slice(-20).map((x,i)=>(i+1)+'. '+x).join('\n')}};
-$('reminderBtn').onclick=()=>{panel('<b>फोन रिमाइंडर</b><p><input id="remText" placeholder="किस बात की याद दिलानी है?" style="width:100%"></p><p><input id="remAt" type="dat
+$('reminderBtn').onclick=()=>{
+panel('<b>फोन रिमाइंडर</b><p><input id="remText" placeholder="किस बात की याद दिलानी है?" style="width:100%"></p><p><input id="remAt" type="datetime-local" style="width:100%"></p><p><button id="saveRem">सेव करें</button></p>');
+$('saveRem').onclick=()=>{
+const t=$('remText').value.trim();
+const at=$('remAt').value;
+if(!t||!at)return alert('दोनों जानकारी भरें');
+const ms=new Date(at).getTime()-Date.now();
+if(ms<=0)return alert('आगे का समय चुनें');
+setTimeout(()=>alert('Lily Reminder: '+t),ms);
+alert('रिमाइंडर सेव हो गया');
+};
+};
+})();
+</script>
+</body>
+</html>
