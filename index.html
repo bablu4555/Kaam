@@ -1,54 +1,166 @@
-
-<!doctype html>
-<html lang="hi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10172a"><meta name="description" content="Mera AI Lily - Hindi, Chhattisgarhi and English assistant">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
-<title>Mera AI · Lily</title>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10172a">
+<meta name="description" content="Mera AI Lily - Hindi, Chhattisgarhi and English assistant">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Mera AI · Lily V5.1</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--muted:#9aa8c2;--accent:#8292ff;--user:#293b70}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1020,#141b32);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f7ff;min-height:100vh}.app{max-width:780px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:12px}header{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #28324a}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7c8cff,#bd7cff);display:grid;place-items:center;font-size:22px}h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:var(--muted);font-size:12px}#chat{flex:1;padding:16px 2px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:38vh}.msg{max-width:90%;padding:12px 14px;border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--panel);align-self:flex-start;border-bottom-left-radius:5px}.user{background:var(--user);align-self:flex-end;border-bottom-right-radius:5px}.msg img{max-width:220px;max-height:220px;display:block;border-radius:10px;margin-top:8px}.welcome{color:var(--muted);text-align:center;margin:auto 12px;font-size:14px;line-height:1.8}.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 2px;color:var(--muted);font-size:12px}select,input{background:#18233a;color:#fff;border:1px solid #34415e;border-radius:9px;padding:8px} .controls{display:flex;gap:7px;align-items:end;background:#121a2c;border:1px solid #2a3652;padding:8px;border-radius:18px}textarea{flex:1;resize:vertical;min-height:44px;max-height:130px;border:0;outline:0;background:transparent;color:white;font:inherit;padding:10px;min-width:0}button,.filebtn{border:0;border-radius:13px;background:#293653;color:white;padding:11px 12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}button.primary{background:linear-gradient(135deg,#7184ff,#9b70ef)}button:disabled{opacity:.5}.filebtn input{display:none}.small{padding:8px 10px;font-size:12px}.note{font-size:11px;color:#8391ad;text-align:center;padding:8px}#preview{display:none;padding:7px 2px;color:#cbd5ef;font-size:12px}#preview img{height:60px;border-radius:8px;vertical-align:middle;margin-right:8px}#panel{display:none;background:#151e33;border-radius:14px;padding:12px;margin-bottom:8px}#panel textarea{width:100%;background:#0b1020;border-radius:9px}@media(min-width:650px){.app{padding:18px}.msg{max-width:78%}}body.light{color-scheme:light;background:#eef2ff;color:#18213a}body.light .controls,body.light #panel{background:#fff;border-color:#cbd5e1}body.light .bot{background:#e1e8f8}body.light textarea{color:#18213a}body.light select,body.light input{background:#fff;color:#18213a}
-</style></head><body><div class="app">
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--muted:#9aa8c2;--accent:#8292ff;--user:#293b70}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1020,#141b32);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f7ff;min-height:100vh}
+.app{max-width:780px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:12px}
+header{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #28324a}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7c8cff,#bd7cff);display:grid;place-items:center;font-size:22px}
+h1{font-size:20px;margin:0}
+header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+#chat{flex:1;padding:16px 2px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:38vh}
+.msg{max-width:90%;padding:12px 14px;border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--panel);align-self:flex-start;border-bottom-left-radius:5px}
+.user{background:var(--user);align-self:flex-end;border-bottom-right-radius:5px}
+.msg img{max-width:220px;max-height:220px;display:block;border-radius:10px;margin-top:8px}
+.welcome{color:var(--muted);text-align:center;margin:auto 12px;font-size:14px;line-height:1.8}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 2px;color:var(--muted);font-size:12px}
+select,input{background:#18233a;color:#fff;border:1px solid #34415e;border-radius:9px;padding:8px}
+.controls{display:flex;gap:7px;align-items:end;background:#121a2c;border:1px solid #2a3652;padding:8px;border-radius:18px}
+textarea{flex:1;resize:vertical;min-height:44px;max-height:130px;border:0;outline:0;background:transparent;color:white;font:inherit;padding:10px;min-width:0}
+button,.filebtn{border:0;border-radius:13px;background:#293653;color:white;padding:11px 12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.primary{background:linear-gradient(135deg,#7184ff,#9b70ef)}
+button:disabled{opacity:.5}
+.filebtn input{display:none}
+.small{padding:8px 10px;font-size:12px}
+.note{font-size:11px;color:#8391ad;text-align:center;padding:8px}
+#preview{display:none;padding:7px 2px;color:#cbd5ef;font-size:12px}
+#preview img{height:60px;border-radius:8px;vertical-align:middle;margin-right:8px}
+#panel{display:none;background:#151e33;border-radius:14px;padding:12px;margin-bottom:8px}
+#panel textarea{width:100%;background:#0b1020;border-radius:9px}
+.panel-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.rem-item{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px;margin:6px 0;background:#202c46;border-radius:9px}
+.rem-item span{overflow-wrap:anywhere}
+#lockScreen{position:fixed;inset:0;z-index:9999;background:#0b1020;display:none;align-items:center;justify-content:center;padding:20px}
+.lock-card{width:min(100%,360px);background:#151e33;border:1px solid #34415e;border-radius:18px;padding:22px;text-align:center}
+.lock-card h2{margin:4px 0 8px}
+.lock-card p{color:var(--muted);font-size:13px}
+.lock-card input{width:100%;font-size:20px;text-align:center;letter-spacing:8px;margin:10px 0}
+.lock-card button{width:100%;margin-top:8px}
+@media(min-width:650px){.app{padding:18px}.msg{max-width:78%}}
+body.light{color-scheme:light;background:#eef2ff;color:#18213a}
+body.light .controls,body.light #panel{background:#fff;border-color:#cbd5e1}
+body.light .bot{background:#e1e8f8}
+body.light textarea{color:#18213a}
+body.light select,body.light input{background:#fff;color:#18213a}
+body.light .rem-item{background:#e1e8f8}
+</style>
+</head>
+<body>
+<div class="app">
 <header><div class="logo">🌸</div><div><h1>Mera AI <span style="color:#bd9cff">· Lily</span></h1><p>तुम्हारी निजी AI सहायक · हिंदी • छत्तीसगढ़ी • English</p></div></header>
 <main id="chat"><div class="welcome">नमस्ते! मैं Lily हूँ।<br>हिंदी, छत्तीसगढ़ी या English में बात करो।<br>लिखो, 🎙️ से बोलो या 📷 से फोटो चुनो।</div></main>
 <div class="tools"><label>भाषा <select id="lang"><option value="hi">हिंदी</option><option value="hne">छत्तीसगढ़ी</option><option value="en">English</option></select></label><div><button id="speakToggle" class="small">🔊 आवाज़ चालू</button> <button id="clear" class="small">साफ़ करें</button></div></div>
-<div class="tools"><button id="studyBtn" class="small">📚 पढ़ाई</button><button id="memoryBtn" class="small">🧠 नोट्स</button><button id="reminderBtn" class="small">⏰ रिमाइंडर</button><button id="themeBtn" class="small">🎨 थीम</button></div>
+<div class="tools"><button id="studyBtn" class="small">📚 पढ़ाई</button><button id="memoryBtn" class="small">🧠 नोट्स</button><button id="reminderBtn" class="small">⏰ रिमाइंडर</button><button id="pinBtn" class="small">🔒 PIN Lock</button><button id="themeBtn" class="small">🎨 थीम</button></div>
 <section id="panel"></section><div id="preview"></div>
 <form id="form" class="controls"><button type="button" id="mic" title="बोलकर पूछें">🎙️</button><label class="filebtn" title="फोटो चुनें">📷<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="filebtn" title="PDF चुनें">📄<input id="pdf" type="file" accept="application/pdf"></label><textarea id="prompt" placeholder="Lily से कुछ भी पूछो..." rows="1"></textarea><button class="primary" id="send" type="submit">भेजें</button></form>
-<div class="note" id="status">सर्वर स्थिति जाँची जा रही है…</div></div>
+<div class="note" id="status">सर्वर स्थिति जाँची जा रही है…</div>
+</div>
+<div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div style="font-size:30px">🔒</div><h2 id="lockTitle">Lily PIN Lock</h2>
+    <p id="lockHint">अपना PIN डालें।</p>
+    <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">
+    <button id="pinSubmit" class="primary">खोलें</button>
+    <p id="pinMessage" aria-live="polite"></p>
+  </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),chat=$('chat'),box=$('prompt');let history=[],imageData=null,pdfText='',speakOn=true,mode='chat';
+const $=id=>document.getElementById(id),chat=$('chat'),box=$('prompt');
+let history=[],imageData=null,pdfText='',speakOn=true,mode='chat',pinBusy=false,reminderTimer=null,sending=false;
 const safeLoad=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
 history=safeLoad('mera_ai_history_v5',[]);if(!Array.isArray(history))history=[];
 function add(text,role,img){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;if(img){const im=document.createElement('img');im.src=img;im.alt='चुनी गई फोटो';el.appendChild(im)}chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el}
 function save(){try{localStorage.setItem('mera_ai_history_v5',JSON.stringify(history.slice(-40)))}catch{$('status').textContent='फोन में स्टोरेज कम है; पुरानी चैट सेव नहीं हो पाई।'}}
 function speak(t){if(!speakOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value==='en'?'en-IN':'hi-IN';speechSynthesis.speak(u)}
-async function send(text){text=text.trim();if(!text&&!imageData)return;const welcome=chat.querySelector('.welcome');if(welcome)welcome.remove();const img=imageData;add(text||'इस फोटो को समझाओ।','user',img);history.push({role:'user',content:text||'इस फोटो को समझाओ।'});save();box.value='';const loading=add('जवाब तैयार कर रहा हूँ…','bot');$('send').disabled=true;$('status').textContent='Lily जवाब तैयार कर रही है…';
+async function send(text){text=text.trim();if(sending||(!text&&!imageData))return;sending=true;const welcome=chat.querySelector('.welcome');if(welcome)welcome.remove();const img=imageData;add(text||'इस फोटो को समझाओ।','user',img);history.push({role:'user',content:text||'इस फोटो को समझाओ।'});save();box.value='';const loading=add('जवाब तैयार कर रहा हूँ…','bot');$('send').disabled=true;$('status').textContent='Lily जवाब तैयार कर रही है…';
 try{const notes=safeLoad('mera_ai_notes',[]);const payload={message:(pdfText?'इस PDF के टेक्स्ट के आधार पर जवाब दो:\n'+pdfText+'\n\n':'')+(text||'इस फोटो को समझाओ।'),history:history.slice(-8),language:$('lang').value,mode,memory:Array.isArray(notes)?notes.slice(-12):[]};if(img){const p=img.split(',');payload.image={mimeType:p[0].match(/data:(.*?);base64/)[1],data:p[1]}}const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data;try{data=await response.json()}catch{throw new Error('सर्वर का जवाब पढ़ा नहीं जा सका।')}if(!response.ok)throw new Error(data.error||'सर्वर से जवाब नहीं मिला।');loading.textContent=data.reply;history.push({role:'assistant',content:data.reply});save();speak(data.reply);$('status').textContent='तैयार';}
-catch(err){loading.textContent='अभी जवाब नहीं मिला।';$('status').textContent=err.message||'नेटवर्क की समस्या है।'}finally{$('send').disabled=false;imageData=null;pdfText='';$('image').value='';$('pdf').value='';$('preview').style.display='none'}}
+catch(err){loading.textContent='अभी जवाब नहीं मिला।';$('status').textContent=err.message||'नेटवर्क की समस्या है।'}finally{sending=false;$('send').disabled=false;imageData=null;pdfText='';$('image').value='';$('pdf').value='';$('preview').style.display='none'}}
 $('form').addEventListener('submit',e=>{e.preventDefault();send(box.value)});
 $('image').addEventListener('change',()=>{const f=$('image').files[0];if(!f)return;if(f.size>5*1024*1024){alert('5 MB तक की फोटो चुनें।');$('image').value='';return}const reader=new FileReader();reader.onload=()=>{imageData=reader.result;$('preview').style.display='block';$('preview').textContent='📷 फोटो चुनी गई।'};reader.readAsDataURL(f)});
 $('pdf').addEventListener('change',async()=>{const f=$('pdf').files[0];if(!f)return;if(f.size>8*1024*1024){alert('8 MB तक की PDF चुनें।');$('pdf').value='';return}try{if(!window.pdfjsLib)throw new Error('PDF पढ़ने की लाइब्रेरी लोड नहीं हुई।');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const pages=[];for(let n=1;n<=Math.min(doc.numPages,20);n++){const page=await doc.getPage(n);const content=await page.getTextContent();pages.push(content.items.map(x=>x.str).join(' '))}pdfText=pages.join('\n').slice(0,18000);$('preview').style.display='block';$('preview').textContent=`📄 ${f.name}: पहले ${Math.min(doc.numPages,20)} पेज पढ़े गए। अब सवाल लिखकर भेजें।`;$('status').textContent='PDF तैयार है।'}catch(err){$('status').textContent=err.message||'PDF नहीं पढ़ पाए।'}});
 $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='इस ब्राउज़र में Voice Input उपलब्ध नहीं है।';return}const r=new SR();r.lang=$('lang').value==='en'?'en-IN':'hi-IN';r.onresult=e=>{box.value=e.results[0][0].transcript};r.onerror=()=>{$('status').textContent='माइक की अनुमति और ब्राउज़र सेटिंग जाँचें।'};try{r.start()}catch{$('status').textContent='माइक शुरू नहीं हो पाया।'}};
 $('speakToggle').onclick=()=>{speakOn=!speakOn;$('speakToggle').textContent=speakOn?'🔊 आवाज़ चालू':'🔇 आवाज़ बंद';if(!speakOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
 $('clear').onclick=()=>{if(!confirm('पूरी बातचीत साफ़ करें?'))return;history=[];save();chat.innerHTML='<div class="welcome">नई बातचीत शुरू करें।</div>'};
-$('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('mera_ai_theme',document.body.classList.contains('light')?'light':'dark')};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('mera_ai_theme',document.body.classList.contains('light')?'light':'dark')}catch{$('status').textContent='थीम बदली, लेकिन फोन में सेव नहीं हो पाई।'}};
 function panel(html){$('panel').innerHTML=html;$('panel').style.display='block'}
 $('studyBtn').onclick=()=>{panel('<b>पढ़ाई मोड</b><p><select id="modeSelect"><option value="study">समझाकर पढ़ाओ</option><option value="quiz">Quiz</option><option value="notes">नोट्स बनाओ</option><option value="chat">सामान्य बातचीत</option></select></p><button id="modeApply" class="small">लागू करें</button>');$('modeSelect').value=mode;$('modeApply').onclick=()=>{mode=$('modeSelect').value;$('status').textContent='पढ़ाई मोड: '+mode}};
 $('memoryBtn').onclick=()=>{const notes=safeLoad('mera_ai_notes',[]);panel('<b>मेरे नोट्स</b><p><textarea id="noteText" placeholder="यहाँ अपनी नोट लिखें..."></textarea></p><button id="noteSave" class="small">सेव करें</button><div id="noteList" style="white-space:pre-wrap;margin-top:10px"></div>');$('noteList').textContent=notes.map((x,i)=>(i+1)+'. '+x).join('\n');$('noteSave').onclick=()=>{const value=$('noteText').value.trim();if(!value)return;notes.push(value);localStorage.setItem('mera_ai_notes',JSON.stringify(notes.slice(-20)));$('noteText').value='';$('noteList').textContent=notes.slice(-20).map((x,i)=>(i+1)+'. '+x).join('\n')}};
-$('reminderBtn').onclick=()=>{
-panel('<b>फोन रिमाइंडर</b><p><input id="remText" placeholder="किस बात की याद दिलानी है?" style="width:100%"></p><p><input id="remAt" type="datetime-local" style="width:100%"></p><p><button id="saveRem">सेव करें</button></p>');
-$('saveRem').onclick=()=>{
-const t=$('remText').value.trim();
-const at=$('remAt').value;
-if(!t||!at)return alert('दोनों जानकारी भरें');
-const ms=new Date(at).getTime()-Date.now();
-if(ms<=0)return alert('आगे का समय चुनें');
-setTimeout(()=>alert('Lily Reminder: '+t),ms);
-alert('रिमाइंडर सेव हो गया');
+
+/* Reminders: stored locally; alerts work while this page remains open. */
+function getReminders(){const list=safeLoad('mera_ai_reminders',[]);return Array.isArray(list)?list:[]}
+function saveReminders(list){try{localStorage.setItem('mera_ai_reminders',JSON.stringify(list));return true}catch{$('status').textContent='रिमाइंडर सेव नहीं हुआ: फोन की स्टोरेज उपलब्ध नहीं है।';return false}}
+function renderReminders(){const list=getReminders();const area=$('remList');if(!area)return;area.innerHTML='';if(!list.length){area.textContent='अभी कोई रिमाइंडर नहीं है।';return}
+list.forEach((item,index)=>{const row=document.createElement('div');row.className='rem-item';const info=document.createElement('span');info.textContent=(item.done?'✓ ':'⏰ ')+item.text+' — '+new Date(item.at).toLocaleString('hi-IN');const del=document.createElement('button');del.className='small';del.textContent='हटाएँ';del.onclick=()=>{const fresh=getReminders();fresh.splice(index,1);saveReminders(fresh);renderReminders()};row.append(info,del);area.appendChild(row)})}
+$('reminderBtn').onclick=()=>{panel('<b>फोन रिमाइंडर</b><p><input id="remText" placeholder="किस बात की याद दिलानी है?" style="width:100%"></p><p><input id="remAt" type="datetime-local" style="width:100%"></p><div class="panel-row"><button id="remSave" class="small">सेव करें</button><button id="notifyEnable" class="small">🔔 नोटिफिकेशन अनुमति</button></div><p class="note">रिमाइंडर तभी जाँचा जाएगा जब Lily का पेज खुला हो। पेज बंद होने पर समय पर सूचना की गारंटी नहीं है।</p><b>सेव रिमाइंडर</b><div id="remList"></div>');renderReminders();$('remSave').onclick=()=>{const t=$('remText').value.trim(),raw=$('remAt').value,at=new Date(raw).getTime();if(!t||!raw||!Number.isFinite(at)||at<=Date.now()){alert('याद दिलाने की बात और भविष्य का सही समय चुनें।');return}const list=getReminders();list.push({text:t,at,done:false});if(saveReminders(list)){$('remText').value='';$('status').textContent='रिमाइंडर इस फोन में सेव हो गया।';renderReminders()}};$('notifyEnable').onclick=async()=>{if(!('Notification'in window)){alert('इस ब्राउज़र में नोटिफिकेशन उपलब्ध नहीं है।');return}try{const permission=await Notification.requestPermission();$('status').textContent=permission==='granted'?'नोटिफिकेशन अनुमति मिल गई।':'नोटिफिकेशन अनुमति नहीं मिली।'}catch{$('status').textContent='नोटिफिकेशन अनुमति नहीं मिल सकी।'}}};
+function reminders(){const list=getReminders();let changed=false;for(const item of list){if(!item.done&&item.at<=Date.now()){item.done=true;changed=true;if('Notification'in window&&Notification.permission==='granted'){try{new Notification('Mera AI · Lily',{body:item.text})}catch{alert('Lily याद दिलाती है: '+item.text)}}else{alert('Lily याद दिलाती है: '+item.text)}}}if(changed)saveReminders(list);renderRemindersIfOpen()}
+function renderRemindersIfOpen(){if($('remList'))renderReminders()}
+reminderTimer=setInterval(reminders,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminders()});
+
+/* PIN lock: local browser protection only; the PIN is not sent to the server. */
+const PIN_KEY='mera_ai_pin_v51';
+const encoder=new TextEncoder();
+function toHex(buffer){return Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('')}
+function randomSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return a}
+async function pinHash(pin,saltHex){const salt=new Uint8Array(saltHex.match(/.{2}/g).map(x=>parseInt(x,16)));const key=await crypto.subtle.importKey('raw',encoder.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},key,256);return toHex(bits)}
+function readPin(){return safeLoad(PIN_KEY,null)}
+async function verifyPin(pin,record){return await pinHash(pin,record.salt)===record.hash}
+function showLock(hint,buttonText){$('lockHint').textContent=hint;$('pinSubmit').textContent=buttonText;$('pinInput').value='';$('pinMessage').textContent='';$('lockScreen').style.display='flex';setTimeout(()=>$('pinInput').focus(),80)}
+function hideLock(){$('lockScreen').style.display='none'}
+$('pinBtn').onclick=()=>{
+  const record=readPin();
+  if(record){
+    panel('<b>PIN Lock सेटिंग</b><p>PIN बदलने या बंद करने के लिए पहले मौजूदा PIN की पुष्टि होगी।</p><button id="pinChange" class="small">PIN बदलें</button> <button id="pinDisable" class="small">PIN Lock बंद करें</button>');
+    $('pinChange').onclick=()=>startPinChange();
+    $('pinDisable').onclick=()=>{
+      showLock('मौजूदा PIN डालकर लॉक बंद करें।','पुष्टि करें');
+      $('pinSubmit').onclick=async()=>{
+        const p=$('pinInput').value;
+        if(await verifyPin(p,record)){localStorage.removeItem(PIN_KEY);hideLock();$('status').textContent='PIN Lock बंद हो गया।';}
+        else $('pinMessage').textContent='PIN सही नहीं है।';
+      };
+    };
+  }else{
+    panel('<b>PIN Lock सेट करें</b><p>4 से 8 अंकों का PIN बनाएँ। इसे याद रखें।</p><button id="pinSetup" class="small">PIN बनाएँ</button>');
+    $('pinSetup').onclick=()=>startPinSetup();
+  }
 };
-};
+function startPinSetup(){showLock('नया 4 से 8 अंकों का PIN डालें।','PIN सेव करें');$('pinSubmit').onclick=async()=>{const p=$('pinInput').value;if(!/^[0-9]{4,8}$/.test(p)){$('pinMessage').textContent='PIN में 4 से 8 अंक होने चाहिए।';return}const salt=toHex(randomSalt());const hash=await pinHash(p,salt);localStorage.setItem(PIN_KEY,JSON.stringify({salt,hash}));hideLock();$('status').textContent='PIN Lock चालू हो गया।'}};
+function startPinChange(){
+  const record=readPin();
+  showLock('पहले मौजूदा PIN डालें।','आगे बढ़ें');
+  $('pinSubmit').onclick=async()=>{
+    const old=$('pinInput').value;
+    if(!await verifyPin(old,record)){$('pinMessage').textContent='मौजूदा PIN सही नहीं है।';return;}
+    showLock('अब नया 4 से 8 अंकों का PIN डालें।','नया PIN सेव करें');
+    $('pinSubmit').onclick=async()=>{
+      const p=$('pinInput').value;
+      if(!/^[0-9]{4,8}$/.test(p)){$('pinMessage').textContent='PIN में 4 से 8 अंक होने चाहिए।';return;}
+      const salt=toHex(randomSalt());
+      const hash=await pinHash(p,salt);
+      localStorage.setItem(PIN_KEY,JSON.stringify({salt,hash}));
+      hideLock();
+      $('status').textContent='नया PIN सेव हो गया।';
+    };
+  };
+}
+const savedPin=readPin();if(savedPin&&savedPin.salt&&savedPin.hash){showLock('Lily खोलने के लिए अपना PIN डालें।','खोलें');$('pinSubmit').onclick=async()=>{if(pinBusy)return;pinBusy=true;const p=$('pinInput').value;try{if(await verifyPin(p,savedPin)){hideLock();$('status').textContent='PIN सही है। Lily तैयार है।'}else $('pinMessage').textContent='PIN सही नहीं है।'}catch{$('pinMessage').textContent='PIN जाँच नहीं हो पाया।'}finally{pinBusy=false}}}
+if(localStorage.getItem('mera_ai_theme')==='light')document.body.classList.add('light');
+if(history.length){const w=chat.querySelector('.welcome');if(w)w.remove();history.forEach(x=>add(x.content,x.role==='assistant'?'bot':'user'))}
+fetch('/api/health').then(r=>r.json()).then(d=>{$('status').textContent=d.aiConfigured?'Lily तैयार है · '+d.model:'Gemini API Key अभी सेट नहीं है।'}).catch(()=>$('status').textContent='सर्वर से कनेक्शन नहीं मिला।');
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 })();
 </script>
 </body>
